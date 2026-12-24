@@ -1,0 +1,220 @@
+{
+  "split": "test",
+  "questions": 3080,
+  "scores": {
+    "tfidf": {
+      "seeds": 1,
+      "accuracy": 0.887,
+      "accuracy_std": null,
+      "macro_f1": 0.8872,
+      "macro_f1_std": null,
+      "per_seed": [
+        {
+          "accuracy": 0.887,
+          "macro_f1": 0.8872
+        }
+      ]
+    },
+    "full_e5": {
+      "seeds": 3,
+      "accuracy": 0.9296,
+      "accuracy_std": 0.0017,
+      "macro_f1": 0.9297,
+      "macro_f1_std": 0.0017,
+      "per_seed": [
+        {
+          "accuracy": 0.9282,
+          "macro_f1": 0.9282
+        },
+        {
+          "accuracy": 0.9315,
+          "macro_f1": 0.9315
+        },
+        {
+          "accuracy": 0.9292,
+          "macro_f1": 0.9293
+        }
+      ]
+    },
+    "lora_r8_e15": {
+      "seeds": 3,
+      "accuracy": 0.9094,
+      "accuracy_std": 0.0021,
+      "macro_f1": 0.9095,
+      "macro_f1_std": 0.0021,
+      "per_seed": [
+        {
+          "accuracy": 0.9075,
+          "macro_f1": 0.9076
+        },
+        {
+          "accuracy": 0.9091,
+          "macro_f1": 0.9091
+        },
+        {
+          "accuracy": 0.9117,
+          "macro_f1": 0.9118
+        }
+      ]
+    }
+  },
+  "top_confusions": {
+    "tfidf": [
+      {
+        "true": "card_acceptance",
+        "predicted": "card_not_working",
+        "errors_per_seed": 7.0
+      },
+      {
+        "true": "top_up_reverted",
+        "predicted": "top_up_failed",
+        "errors_per_seed": 5.0
+      },
+      {
+        "true": "pending_transfer",
+        "predicted": "transfer_timing",
+        "errors_per_seed": 5.0
+      },
+      {
+        "true": "virtual_card_not_working",
+        "predicted": "getting_virtual_card",
+        "errors_per_seed": 5.0
+      },
+      {
+        "true": "verify_my_identity",
+        "predicted": "why_verify_identity",
+        "errors_per_seed": 5.0
+      },
+      {
+        "true": "fiat_currency_support",
+        "predicted": "exchange_via_app",
+        "errors_per_seed": 4.0
+      },
+      {
+        "true": "pin_blocked",
+        "predicted": "get_physical_card",
+        "errors_per_seed": 4.0
+      },
+      {
+        "true": "transfer_not_received_by_recipient",
+        "predicted": "balance_not_updated_after_bank_transfer",
+        "errors_per_seed": 4.0
+      },
+      {
+        "true": "unable_to_verify_identity",
+        "predicted": "verify_my_identity",
+        "errors_per_seed": 4.0
+      },
+      {
+        "true": "wrong_exchange_rate_for_cash_withdrawal",
+        "predicted": "card_payment_wrong_exchange_rate",
+        "errors_per_seed": 4.0
+      }
+    ],
+    "full_e5": [
+      {
+        "true": "pending_transfer",
+        "predicted": "balance_not_updated_after_bank_transfer",
+        "errors_per_seed": 4.3
+      },
+      {
+        "true": "balance_not_updated_after_bank_transfer",
+        "predicted": "transfer_timing",
+        "errors_per_seed": 4.3
+      },
+      {
+        "true": "card_arrival",
+        "predicted": "card_delivery_estimate",
+        "errors_per_seed": 4.0
+      },
+      {
+        "true": "why_verify_identity",
+        "predicted": "verify_my_identity",
+        "errors_per_seed": 4.0
+      },
+      {
+        "true": "top_up_reverted",
+        "predicted": "top_up_failed",
+        "errors_per_seed": 3.7
+      },
+      {
+        "true": "get_disposable_virtual_card",
+        "predicted": "getting_virtual_card",
+        "errors_per_seed": 3.7
+      },
+      {
+        "true": "card_payment_not_recognised",
+        "predicted": "compromised_card",
+        "errors_per_seed": 3.3
+      },
+      {
+        "true": "balance_not_updated_after_bank_transfer",
+        "predicted": "transfer_not_received_by_recipient",
+        "errors_per_seed": 3.3
+      },
+      {
+        "true": "fiat_currency_support",
+        "predicted": "exchange_via_app",
+        "errors_per_seed": 3.0
+      },
+      {
+        "true": "declined_transfer",
+        "predicted": "declined_card_payment",
+        "errors_per_seed": 3.0
+      }
+    ],
+    "lora_r8_e15": [
+      {
+        "true": "why_verify_identity",
+        "predicted": "verify_my_identity",
+        "errors_per_seed": 7.0
+      },
+      {
+        "true": "declined_transfer",
+        "predicted": "declined_card_payment",
+        "errors_per_seed": 4.7
+      },
+      {
+        "true": "balance_not_updated_after_bank_transfer",
+        "predicted": "transfer_timing",
+        "errors_per_seed": 4.3
+      },
+      {
+        "true": "card_arrival",
+        "predicted": "card_delivery_estimate",
+        "errors_per_seed": 4.0
+      },
+      {
+        "true": "card_delivery_estimate",
+        "predicted": "card_arrival",
+        "errors_per_seed": 3.3
+      },
+      {
+        "true": "declined_transfer",
+        "predicted": "failed_transfer",
+        "errors_per_seed": 3.3
+      },
+      {
+        "true": "pending_transfer",
+        "predicted": "transfer_not_received_by_recipient",
+        "errors_per_seed": 3.3
+      },
+      {
+        "true": "get_disposable_virtual_card",
+        "predicted": "getting_virtual_card",
+        "errors_per_seed": 3.3
+      },
+      {
+        "true": "balance_not_updated_after_bank_transfer",
+        "predicted": "transfer_not_received_by_recipient",
+        "errors_per_seed": 3.3
+      },
+      {
+        "true": "transfer_not_received_by_recipient",
+        "predicted": "failed_transfer",
+        "errors_per_seed": 3.0
+      }
+    ]
+  },
+  "wrong_in_every_model": 94
+}

@@ -2,30 +2,32 @@
 
 Classifies banking customer questions into 77 intents, such as `card_not_working` or `transfer_timing`. The goal is to compare full BERT fine-tuning with LoRA on accuracy, trainable parameters and training time.
 
-> **Status:** Training and validation are done. Final test scores are still to come.
+> **Status:** Complete. Full fine-tuning is the most accurate. LoRA lands 2 points behind while training 0.3% of the parameters.
 
 ---
 
-## Results So Far
+## Results
 
-Validation set, 995 questions. BERT scores are the mean ± standard deviation over three seeds, measured after the last epoch on an Apple M4.
+BERT scores are the mean ± standard deviation over three training seeds, measured after the last epoch. The official test set (3,080 questions) was scored once, after every choice had been made on the validation set (995 questions).
 
-| Model | Accuracy | Macro F1 | Trainable parameters | Training time |
-|---|---:|---:|---:|---:|
-| Most frequent intent | 1.9% | 0.001 | – | – |
-| TF-IDF + logistic regression, **shuffled labels** (control) | 1.4% | 0.012 | – | – |
-| TF-IDF + logistic regression | 88.0% | 0.878 | – | – |
-| BERT, full fine-tuning, 5 epochs | **91.3% ± 0.5** | **0.914** | 109,541,453 | 497 s |
-| BERT, LoRA (r=8), 15 epochs | 90.0% ± 0.5 | 0.902 | 354,125 (0.3%) | 899 s |
+| Model | Test accuracy | Test macro F1 | Validation accuracy |
+|---|---:|---:|---:|
+| TF-IDF + logistic regression | 88.7% | 0.887 | 88.0% |
+| BERT, LoRA (r=8), 15 epochs | 90.9% ± 0.2 | 0.910 | 90.0% ± 0.5 |
+| BERT, full fine-tuning, 5 epochs | **93.0% ± 0.2** | **0.930** | **91.3% ± 0.5** |
 
-- **Full fine-tuning is the most accurate**, 1.3 points ahead of LoRA. Its lowest seed (90.9%) is above LoRA's highest (90.5%).
-- **LoRA comes close while training 0.3% of the parameters.** Its saved files take 1.4 MB instead of 418 MB, although it still needs the original BERT model to run.
-- **LoRA was not faster.** Each epoch is quicker, but it needed three times as many, so training took about 1.8 times as long.
-- **Both beat the TF-IDF baseline**, by 3.3 and 2.0 points.
+| Model | Trained parameters | Training time (Apple M4) | Saved size |
+|---|---:|---:|---:|
+| BERT, LoRA (r=8), 15 epochs | 354,125 (0.3%) | 899 s | 1.4 MB, plus the original BERT |
+| BERT, full fine-tuning, 5 epochs | 109,541,453 | 497 s | 418 MB |
+
+- **Full fine-tuning is the most accurate**, 2.0 points ahead of LoRA on the test set. Its lowest seed (92.8%) is above LoRA's highest (91.2%).
+- **LoRA beats the TF-IDF baseline by 2.2 points**, a modest gain for the extra cost of running BERT.
+- **LoRA's advantage is size, not speed.** Each epoch is quicker, but it used three times as many, so training took about 1.8 times as long.
 
 ### LoRA Tuning
 
-Single runs with seed 0:
+Validation accuracy, single runs with seed 0:
 
 | Rank | Epochs | Accuracy | Trainable parameters |
 |---:|---:|---:|---:|
@@ -37,7 +39,7 @@ Longer training helped, but a higher rank did not, so the smaller rank was kept.
 
 ### Error Analysis
 
-Most mistakes are between intents with similar meanings:
+Many mistakes are between intents with similar meanings. On the validation set, all three models often make these:
 
 | True intent | Often predicted as |
 |---|---|
@@ -48,17 +50,18 @@ Most mistakes are between intents with similar meanings:
 
 37 validation questions (3.7%) were wrong in every model, including TF-IDF. Many are ambiguous: "pending transaction?" is labelled `pending_card_payment`, but does not mention a card. Some labels look questionable: "want a new card what are the fees" is labelled `card_about_to_expire`. Full details are in `results/comparison_validation.json`.
 
+The test set shows the same pattern. There, 94 questions (3.1%) were wrong in every model. The weakest intents for both BERT models were `pending_transfer`, `balance_not_updated_after_bank_transfer` and `declined_transfer`, at 73–76% correct. LoRA's most common mistake was `why_verify_identity` predicted as `verify_my_identity`: 7 per seed, against 4 for full fine-tuning.
+
 ### Limitations
 
-- LoRA was tuned more than full fine-tuning: three setups were tried instead of one.
+- LoRA was tuned more than full fine-tuning: three setups were tried instead of one. This favours LoRA, yet full fine-tuning still scored higher.
 - Learning rates were chosen from common practice, not tuned.
-- The LoRA setup was chosen on the same validation set that is reported here. The test set will give the unbiased comparison.
+- Three seeds is few, so the standard deviations are rough. They cover training randomness only: with 3,080 questions, each test accuracy also has a margin of about ±1 point.
+- Only one BERT model and one dataset were tested, and training times come from a single laptop.
 
 ### Label Check
 
-The control trains on randomly reordered labels. Its near-zero score, next to 88.0% on the real labels, shows that the labels do match the text. A fine-tuned model has to beat 88.0% to be worth its cost.
-
-Test scores are not reported yet. The test set is kept for the final comparison.
+A control trained on randomly reordered labels scores 1.4% on validation, next to 88.0% with the real labels. This shows that the labels do match the text. Always guessing the most frequent intent scores 1.9%.
 
 ---
 
@@ -108,6 +111,12 @@ python -m intent.sweep
 python -m intent.compare
 ```
 
+Score the final models on the test set. The script refuses to run while `results/test.json` exists, so move that file away to reproduce it:
+
+```bash
+python -m intent.evaluate
+```
+
 Run the tests:
 
 ```bash
@@ -125,7 +134,8 @@ python -m pytest
 │   ├── baselines.py    # Simple baselines and shuffled-label control
 │   ├── train.py        # Full fine-tuning and LoRA training
 │   ├── sweep.py        # LoRA ranks and repeated seeds
-│   └── compare.py      # Summary and error analysis
+│   ├── compare.py      # Validation summary and error analysis
+│   └── evaluate.py     # One-time test scores
 ├── results/            # Saved scores
 ├── tests/
 └── requirements.txt
@@ -138,7 +148,7 @@ python -m pytest
 - [x] **Day 1:** Data checks, splits and baselines
 - [x] **Day 2:** Full fine-tuning and LoRA training
 - [x] **Day 3:** Train LoRA for longer, repeat with several seeds and ranks, then analyse errors
-- [ ] **Day 4:** Final test scores and write-up
+- [x] **Day 4:** Final test scores and write-up
 
 ---
 

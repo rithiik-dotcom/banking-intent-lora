@@ -1,0 +1,108 @@
+{
+  "method": "lora_r8",
+  "seed": 1,
+  "split": "validation",
+  "learning_rate": 0.001,
+  "epochs": 15,
+  "batch_size": 32,
+  "trainable_parameters": 354125,
+  "total_parameters": 109895578,
+  "training_seconds": 935.3,
+  "device": "mps",
+  "scores": {
+    "accuracy": 0.8955,
+    "macro_f1": 0.8978
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 3.8682,
+      "accuracy": 0.2663,
+      "macro_f1": 0.1691
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.9524,
+      "accuracy": 0.6513,
+      "macro_f1": 0.6119
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.0437,
+      "accuracy": 0.7427,
+      "macro_f1": 0.7157
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.7172,
+      "accuracy": 0.8442,
+      "macro_f1": 0.8317
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5504,
+      "accuracy": 0.8352,
+      "macro_f1": 0.8262
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.4324,
+      "accuracy": 0.8633,
+      "macro_f1": 0.8617
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.349,
+      "accuracy": 0.8804,
+      "macro_f1": 0.881
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.2958,
+      "accuracy": 0.8844,
+      "macro_f1": 0.8859
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.2401,
+      "accuracy": 0.8884,
+      "macro_f1": 0.8852
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.2055,
+      "accuracy": 0.8854,
+      "macro_f1": 0.886
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.1659,
+      "accuracy": 0.8915,
+      "macro_f1": 0.8929
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.1313,
+      "accuracy": 0.8925,
+      "macro_f1": 0.8949
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.1195,
+      "accuracy": 0.8935,
+      "macro_f1": 0.8964
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.0923,
+      "accuracy": 0.8945,
+      "macro_f1": 0.8968
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.0893,
+      "accuracy": 0.8955,
+      "macro_f1": 0.8978
+    }
+  ]
+}

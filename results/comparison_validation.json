@@ -1,0 +1,386 @@
+{
+  "split": "validation",
+  "summary": [
+    {
+      "setup": "full_e5",
+      "seeds": 3,
+      "accuracy": 0.9129,
+      "accuracy_std": 0.0052,
+      "macro_f1": 0.9142,
+      "trainable": 109541453,
+      "seconds": 496.6
+    },
+    {
+      "setup": "lora_r32_e15",
+      "seeds": 1,
+      "accuracy": 0.8995,
+      "accuracy_std": null,
+      "macro_f1": 0.8994,
+      "trainable": 1238861,
+      "seconds": 913.1
+    },
+    {
+      "setup": "lora_r8_e15",
+      "seeds": 3,
+      "accuracy": 0.8998,
+      "accuracy_std": 0.0045,
+      "macro_f1": 0.9016,
+      "trainable": 354125,
+      "seconds": 898.5667
+    },
+    {
+      "setup": "lora_r8_e5",
+      "seeds": 1,
+      "accuracy": 0.8623,
+      "accuracy_std": null,
+      "macro_f1": 0.8638,
+      "trainable": 354125,
+      "seconds": 301.7
+    }
+  ],
+  "top_confusions": {
+    "tfidf": [
+      {
+        "true": "transfer_fee_charged",
+        "predicted": "card_payment_fee_charged",
+        "errors_per_seed": 5.0
+      },
+      {
+        "true": "direct_debit_payment_not_recognised",
+        "predicted": "card_payment_not_recognised",
+        "errors_per_seed": 3.0
+      },
+      {
+        "true": "exchange_via_app",
+        "predicted": "exchange_charge",
+        "errors_per_seed": 3.0
+      },
+      {
+        "true": "pending_transfer",
+        "predicted": "balance_not_updated_after_bank_transfer",
+        "errors_per_seed": 3.0
+      },
+      {
+        "true": "supported_cards_and_currencies",
+        "predicted": "fiat_currency_support",
+        "errors_per_seed": 3.0
+      },
+      {
+        "true": "balance_not_updated_after_bank_transfer",
+        "predicted": "pending_transfer",
+        "errors_per_seed": 2.0
+      },
+      {
+        "true": "card_payment_wrong_exchange_rate",
+        "predicted": "wrong_exchange_rate_for_cash_withdrawal",
+        "errors_per_seed": 2.0
+      },
+      {
+        "true": "exchange_rate",
+        "predicted": "card_payment_wrong_exchange_rate",
+        "errors_per_seed": 2.0
+      },
+      {
+        "true": "pending_transfer",
+        "predicted": "transfer_timing",
+        "errors_per_seed": 2.0
+      },
+      {
+        "true": "disposable_card_limits",
+        "predicted": "get_disposable_virtual_card",
+        "errors_per_seed": 2.0
+      }
+    ],
+    "full_e5": [
+      {
+        "true": "direct_debit_payment_not_recognised",
+        "predicted": "card_payment_not_recognised",
+        "errors_per_seed": 2.7
+      },
+      {
+        "true": "transfer_fee_charged",
+        "predicted": "card_payment_fee_charged",
+        "errors_per_seed": 2.3
+      },
+      {
+        "true": "pending_transfer",
+        "predicted": "balance_not_updated_after_bank_transfer",
+        "errors_per_seed": 2.3
+      },
+      {
+        "true": "card_payment_wrong_exchange_rate",
+        "predicted": "wrong_exchange_rate_for_cash_withdrawal",
+        "errors_per_seed": 2.3
+      },
+      {
+        "true": "card_delivery_estimate",
+        "predicted": "card_arrival",
+        "errors_per_seed": 2.0
+      },
+      {
+        "true": "supported_cards_and_currencies",
+        "predicted": "fiat_currency_support",
+        "errors_per_seed": 2.0
+      },
+      {
+        "true": "get_physical_card",
+        "predicted": "passcode_forgotten",
+        "errors_per_seed": 2.0
+      },
+      {
+        "true": "pending_top_up",
+        "predicted": "top_up_failed",
+        "errors_per_seed": 2.0
+      },
+      {
+        "true": "pending_card_payment",
+        "predicted": "pending_transfer",
+        "errors_per_seed": 1.7
+      },
+      {
+        "true": "Refund_not_showing_up",
+        "predicted": "request_refund",
+        "errors_per_seed": 1.7
+      }
+    ],
+    "lora_r8_e15": [
+      {
+        "true": "pending_transfer",
+        "predicted": "balance_not_updated_after_bank_transfer",
+        "errors_per_seed": 3.0
+      },
+      {
+        "true": "card_payment_wrong_exchange_rate",
+        "predicted": "wrong_exchange_rate_for_cash_withdrawal",
+        "errors_per_seed": 2.7
+      },
+      {
+        "true": "disposable_card_limits",
+        "predicted": "get_disposable_virtual_card",
+        "errors_per_seed": 2.7
+      },
+      {
+        "true": "why_verify_identity",
+        "predicted": "verify_my_identity",
+        "errors_per_seed": 2.3
+      },
+      {
+        "true": "transfer_fee_charged",
+        "predicted": "card_payment_fee_charged",
+        "errors_per_seed": 2.0
+      },
+      {
+        "true": "direct_debit_payment_not_recognised",
+        "predicted": "card_payment_not_recognised",
+        "errors_per_seed": 2.0
+      },
+      {
+        "true": "supported_cards_and_currencies",
+        "predicted": "fiat_currency_support",
+        "errors_per_seed": 2.0
+      },
+      {
+        "true": "Refund_not_showing_up",
+        "predicted": "request_refund",
+        "errors_per_seed": 2.0
+      },
+      {
+        "true": "card_payment_fee_charged",
+        "predicted": "extra_charge_on_statement",
+        "errors_per_seed": 2.0
+      },
+      {
+        "true": "pending_top_up",
+        "predicted": "top_up_failed",
+        "errors_per_seed": 2.0
+      }
+    ]
+  },
+  "wrong_in_every_model": [
+    {
+      "text": "pending transaction?",
+      "true": "pending_card_payment",
+      "predicted": "pending_transfer"
+    },
+    {
+      "text": "Is there an issue with my card payment as it has not gone through.",
+      "true": "declined_card_payment",
+      "predicted": "pending_card_payment"
+    },
+    {
+      "text": "i need to trace a deposit",
+      "true": "verify_source_of_funds",
+      "predicted": "balance_not_updated_after_cheque_or_cash_deposit"
+    },
+    {
+      "text": "Are there any express fees if i want my new card faster?",
+      "true": "card_about_to_expire",
+      "predicted": "card_delivery_estimate"
+    },
+    {
+      "text": "My transaction went through but I was charged a fee. Why?",
+      "true": "transfer_fee_charged",
+      "predicted": "card_payment_fee_charged"
+    },
+    {
+      "text": "I made a transfer recently but it has not changed on my dashboard.",
+      "true": "pending_transfer",
+      "predicted": "balance_not_updated_after_bank_transfer"
+    },
+    {
+      "text": "When will my transfer process?",
+      "true": "balance_not_updated_after_bank_transfer",
+      "predicted": "pending_transfer"
+    },
+    {
+      "text": "Money was transferred to me and I am unable to see it",
+      "true": "pending_transfer",
+      "predicted": "balance_not_updated_after_bank_transfer"
+    },
+    {
+      "text": "When I was traveling abroad, the exchange rate was applied wrong.",
+      "true": "card_payment_wrong_exchange_rate",
+      "predicted": "wrong_exchange_rate_for_cash_withdrawal"
+    },
+    {
+      "text": "I cannot tell what my top up currently is.",
+      "true": "topping_up_by_card",
+      "predicted": "pending_top_up"
+    },
+    {
+      "text": "Where can I use a disposable card?",
+      "true": "disposable_card_limits",
+      "predicted": "get_disposable_virtual_card"
+    },
+    {
+      "text": "want a new card what are the fees",
+      "true": "card_about_to_expire",
+      "predicted": "order_physical_card"
+    },
+    {
+      "text": "Why didn't my payment process",
+      "true": "pending_card_payment",
+      "predicted": "declined_card_payment"
+    },
+    {
+      "text": "Which currencies do you handle?",
+      "true": "supported_cards_and_currencies",
+      "predicted": "fiat_currency_support"
+    },
+    {
+      "text": "I'm going on holiday to France for 6 weeks with my family and the cat, Fluffy.  I just purchased €10,000 from a currency exchange to ensure we don't run short but there appears to be a fee.  What is this for?",
+      "true": "card_payment_fee_charged",
+      "predicted": "card_payment_wrong_exchange_rate"
+    },
+    {
+      "text": "Why did my exchange rate change?",
+      "true": "wrong_exchange_rate_for_cash_withdrawal",
+      "predicted": "card_payment_wrong_exchange_rate"
+    },
+    {
+      "text": "Is my card frozen?",
+      "true": "card_not_working",
+      "predicted": "lost_or_stolen_card"
+    },
+    {
+      "text": "I would like to make a purchase, however my card has been declined. I would like to ask the reason for this. The past two weeks, the card has been working fine.",
+      "true": "reverted_card_payment?",
+      "predicted": "declined_card_payment"
+    },
+    {
+      "text": "I tried to top up, but it didn't finish.",
+      "true": "pending_top_up",
+      "predicted": "top_up_failed"
+    },
+    {
+      "text": "What is this fee debit on my account?",
+      "true": "extra_charge_on_statement",
+      "predicted": "direct_debit_payment_not_recognised"
+    },
+    {
+      "text": "I added money to the card but the transaction didn't go through",
+      "true": "pending_top_up",
+      "predicted": "top_up_failed"
+    },
+    {
+      "text": "My accounts been charged a payment for something I didn't make.",
+      "true": "direct_debit_payment_not_recognised",
+      "predicted": "card_payment_not_recognised"
+    },
+    {
+      "text": "Is there a way to make my money usable in another country?",
+      "true": "exchange_via_app",
+      "predicted": "receiving_money"
+    },
+    {
+      "text": "Why was my account assessed a fee?",
+      "true": "extra_charge_on_statement",
+      "predicted": "card_payment_fee_charged"
+    },
+    {
+      "text": "Does it cost me to add cash?",
+      "true": "top_up_by_bank_transfer_charge",
+      "predicted": "top_up_by_card_charge"
+    },
+    {
+      "text": "Which currencies do you work with?",
+      "true": "supported_cards_and_currencies",
+      "predicted": "fiat_currency_support"
+    },
+    {
+      "text": "Explain pending transactions.",
+      "true": "pending_cash_withdrawal",
+      "predicted": "pending_card_payment"
+    },
+    {
+      "text": "What are the steps to finishing up with this account?",
+      "true": "terminate_account",
+      "predicted": "top_up_by_cash_or_cheque"
+    },
+    {
+      "text": "Why am I still waiting for a transfer?",
+      "true": "balance_not_updated_after_bank_transfer",
+      "predicted": "pending_transfer"
+    },
+    {
+      "text": "Why does it still charge me even though I was unable to withdraw money from the ATM?",
+      "true": "pending_cash_withdrawal",
+      "predicted": "declined_cash_withdrawal"
+    },
+    {
+      "text": "How can I get my money that I didn't get from the ATM?",
+      "true": "wrong_amount_of_cash_received",
+      "predicted": "cash_withdrawal_not_recognised"
+    },
+    {
+      "text": "What proof do you need for my identification?",
+      "true": "unable_to_verify_identity",
+      "predicted": "verify_my_identity"
+    },
+    {
+      "text": "how do the cards work?",
+      "true": "get_disposable_virtual_card",
+      "predicted": "card_not_working"
+    },
+    {
+      "text": "I am 16 and just started working at McDonalds can I deposit my checks at your bank?",
+      "true": "age_limit",
+      "predicted": "top_up_by_cash_or_cheque"
+    },
+    {
+      "text": "i accidentally entered in my retailers information, what should i do next",
+      "true": "transfer_not_received_by_recipient",
+      "predicted": "compromised_card"
+    },
+    {
+      "text": "|I moved out of my old house two weeks ago and cancelled my direct debit to my old landlord, this direct debit was working fine.  Now I've moved in to a new place and set up a transfer to a new landlord but it's not reached her yet, can you check it please?",
+      "true": "transfer_not_received_by_recipient",
+      "predicted": "direct_debit_payment_not_recognised"
+    },
+    {
+      "text": "who charged my card",
+      "true": "transfer_fee_charged",
+      "predicted": "card_payment_fee_charged"
+    }
+  ]
+}

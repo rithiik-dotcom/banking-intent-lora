@@ -174,7 +174,7 @@ def main() -> None:
     if args.max_steps:
         return
 
-    run = f"{name}_seed{args.seed}"
+    run = f"{name}_e{args.epochs}_seed{args.seed}"
     model.save_pretrained(ROOT / "checkpoints" / run)
     result = {
         "method": name, "seed": args.seed, "split": "validation",

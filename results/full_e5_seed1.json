@@ -1,0 +1,48 @@
+{
+  "method": "full",
+  "seed": 1,
+  "split": "validation",
+  "learning_rate": 5e-05,
+  "epochs": 5,
+  "batch_size": 32,
+  "trainable_parameters": 109541453,
+  "total_parameters": 109541453,
+  "training_seconds": 535.2,
+  "device": "mps",
+  "scores": {
+    "accuracy": 0.9116,
+    "macro_f1": 0.914
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 3.3494,
+      "accuracy": 0.7337,
+      "macro_f1": 0.6571
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.0072,
+      "accuracy": 0.8905,
+      "macro_f1": 0.878
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3627,
+      "accuracy": 0.9055,
+      "macro_f1": 0.9058
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1695,
+      "accuracy": 0.9136,
+      "macro_f1": 0.9156
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0987,
+      "accuracy": 0.9116,
+      "macro_f1": 0.914
+    }
+  ]
+}

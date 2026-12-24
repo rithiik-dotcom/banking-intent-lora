@@ -1,0 +1,27 @@
+{
+  "split": "validation",
+  "rows": {
+    "train": 8951,
+    "validation": 995,
+    "test": 3080
+  },
+  "removed_from_train": {
+    "also_in_test": 25,
+    "conflicting_labels": 2,
+    "duplicates": 30
+  },
+  "scores": {
+    "most_frequent": {
+      "accuracy": 0.0191,
+      "macro_f1": 0.0005
+    },
+    "tfidf_shuffled_labels": {
+      "accuracy": 0.0141,
+      "macro_f1": 0.0118
+    },
+    "tfidf_logistic_regression": {
+      "accuracy": 0.8804,
+      "macro_f1": 0.8782
+    }
+  }
+}
